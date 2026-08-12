@@ -1,0 +1,153 @@
+# Structural Analysis Stage
+
+## Objetivo
+
+Analisar a estrutura interna dos artefatos Mainframe, especialmente programas COBOL, Copybooks e JCLs.
+
+Este stage tem como objetivo construir uma representação estrutural do código sem ainda consolidar completamente sua semântica de negócio.
+
+## Input
+
+```text
+./projetos/
+```
+
+e
+
+```text
+./knowledge/inventory/
+```
+
+## COBOL Analysis
+
+Para cada programa COBOL, identificar:
+
+* Identification Division
+* Environment Division
+* Data Division
+* Procedure Division
+* Sections
+* Paragraphs
+* PERFORM
+* GO TO
+* CALL
+* COPY
+* EXEC SQL
+* EXEC CICS
+* MQ operations
+* FILE operations
+* SORT
+* MERGE
+* STOP RUN
+* GOBACK
+
+## Data Analysis
+
+Identificar:
+
+* Working-Storage
+* Local-Storage
+* Linkage Section
+* File Section
+* SQLCA
+* Communication Areas
+* Input Areas
+* Output Areas
+
+Cada variável relevante deve possuir:
+
+* Nome
+* Tipo
+* Estrutura
+* Origem
+* Escopo
+* Uso observado
+
+Não inventar descrições funcionais.
+
+## Control Flow
+
+Construir uma representação do fluxo de execução.
+
+Exemplo:
+
+```text
+MAIN
+├── INITIALIZATION
+├── VALIDATION
+├── PROCESSING
+│   ├── READ-DATA
+│   ├── CALCULATE
+│   └── UPDATE
+└── FINALIZATION
+```
+
+Loops, condições e caminhos alternativos devem ser registrados quando identificáveis.
+
+## JCL Analysis
+
+Para cada JCL, identificar:
+
+* JOB
+* EXEC
+* PROC
+* DD
+* Dataset
+* Program
+* Parameters
+* Input
+* Output
+* Step dependencies
+
+O objetivo é estabelecer relações como:
+
+```text
+JOB001
+└── STEP010
+    └── EXEC → PROG001
+```
+
+## Copybook Analysis
+
+Para cada Copybook, identificar:
+
+* Estruturas de dados
+* Campos
+* Reutilização
+* Programas consumidores conhecidos
+
+## Output
+
+```text
+./knowledge/structure/
+```
+
+Estrutura:
+
+```text
+knowledge/
+└── structure/
+    └── <group>/
+        └── <repository-or-project>/
+            ├── programs/
+            ├── copybooks/
+            └── jobs/
+```
+
+## Regras
+
+* Não resumir o programa apenas pelo nome.
+* Não transformar automaticamente estrutura técnica em regra de negócio.
+* Preservar referências aos artefatos originais.
+* Registrar estruturas desconhecidas.
+* Não simplificar fluxos complexos removendo caminhos relevantes.
+
+## Completion Criteria
+
+Cada programa relevante deve possuir uma representação estrutural contendo:
+
+* Estrutura
+* Fluxo principal
+* Dependências técnicas
+* Variáveis relevantes
+* Pontos de entrada e saída identificados

@@ -1,0 +1,3 @@
+# CUSTOMER
+
+Copybook documentation placeholder.

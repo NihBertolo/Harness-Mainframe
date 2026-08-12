@@ -1,0 +1,41 @@
+# Reasoning Profile
+
+## Objetivo
+
+Perfil para análise estruturada de código, dependências e comportamento.
+
+## Tier
+
+```text
+REASONING
+```
+
+## Required Capabilities
+
+```yaml
+requirements:
+  reasoning: high
+  code-understanding: high
+  structured-output: high
+  multi-source-analysis: true
+```
+
+## Recommended Tasks
+
+* COBOL Analysis.
+* Structural Analysis.
+* Semantic Analysis.
+* Integration Analysis.
+* Business Rule Extraction.
+* Dependency Analysis.
+* Correlation.
+* Validation.
+
+## Escalation
+
+Escalar para `DEEP_REASONING` quando:
+
+* Existirem múltiplos projetos.
+* O grafo de dependências for complexo.
+* Houver conflito de evidências.
+* A confiança permanecer baixa.
