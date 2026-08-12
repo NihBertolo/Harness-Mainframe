@@ -235,6 +235,7 @@ INFERENCE
 HYPOTHESIS
 UNKNOWN
 CONFLICT
+
 ## 2.4 No Hallucinated Architecture
 
 O Harness não pode criar:
@@ -290,7 +291,7 @@ O Harness deve utilizar:
 o menor modelo capaz de realizar a tarefa
 com qualidade suficiente.
 
-## 3. Repository Structure
+# 3. Repository Structure
 
 A estrutura física esperada é:
 
@@ -326,7 +327,7 @@ A estrutura física esperada é:
 └── ai-model/
     └── ...
 
-4. projetos
+# 4. projetos
 
 A pasta:
 
@@ -347,7 +348,7 @@ Arquivos relacionados ao sistema.
 
 O Harness não deve modificar os arquivos fonte durante o Scan.
 
-5. Zoey
+# 5. Zoey
 
 O Zoey é o mecanismo oficial para leitura e interpretação dos arquivos
 Mainframe disponibilizados no projeto.
@@ -365,7 +366,7 @@ O Harness deve utilizar o Zoey como mecanismo de leitura quando aplicável.
 Nenhum agente deve assumir que um arquivo foi interpretado corretamente
 sem receber uma representação válida do conteúdo.
 
-6. docs
+# 6. docs
 
 A pasta docs contém somente documentação produzida pelo Harness.
 
@@ -386,7 +387,8 @@ Isso permite relacionamento determinístico:
 projetos/<group>/<repoOrProject>
             ↕
 docs/<group>/<repoOrProject>
-7. Global Architecture
+
+# 7. Global Architecture
 
 Na raiz de docs devem existir visões macro:
 
@@ -406,7 +408,8 @@ Tipos preferenciais:
 flowchart
 sequenceDiagram
 graph
-8. spec
+
+# 8. spec
 
 A pasta:
 
@@ -424,7 +427,8 @@ docs/
 
 spec/
     TO-BE
-9. Knowledge Layer
+
+# 9. Knowledge Layer
 
 O knowledge/ representa o conhecimento estruturado extraído pelo Harness.
 
@@ -434,7 +438,8 @@ LOCAL
 GROUP
 GLOBAL
 PATTERN
-9.1 LOCAL
+
+## 9.1 LOCAL
 
 Conhecimento específico de um projeto.
 
@@ -452,7 +457,8 @@ Integrations.
 Dependencies.
 Data.
 Flows.
-9.2 GROUP
+
+## 9.2 GROUP
 
 Conhecimento compartilhado entre projetos de um mesmo grupo.
 
@@ -468,7 +474,8 @@ Integrações.
 Domínios.
 Regras comuns.
 Dependências entre projetos.
-9.3 GLOBAL
+
+## 9.3 GLOBAL
 
 Conhecimento válido para todo o ecossistema.
 
@@ -478,7 +485,7 @@ knowledge/global/
 
 Somente conhecimento validado pode ser promovido para GLOBAL.
 
-9.4 PATTERN
+## 9.4 PATTERN
 
 Conhecimento generalizado.
 
@@ -490,7 +497,8 @@ Padrões de integração.
 Padrões arquiteturais.
 Convenções de nomenclatura.
 Padrões recorrentes de negócio.
-10. Knowledge Lifecycle
+
+# 10. Knowledge Lifecycle
 
 Todo conhecimento segue:
 
@@ -501,6 +509,7 @@ VALIDATED
 REUSABLE
     ↓
 ESTABLISHED
+
 CANDIDATE
 
 Informação recém-descoberta.
@@ -525,7 +534,7 @@ ESTABLISHED
 
 Conhecimento consolidado e confiável para utilização global.
 
-11. Knowledge Promotion
+# 11. Knowledge Promotion
 
 Promoção de conhecimento:
 
@@ -545,7 +554,7 @@ Conhecimento não deve ser promovido apenas porque apareceu várias vezes.
 
 A repetição não substitui validação.
 
-12. Knowledge Evidence
+# 12. Knowledge Evidence
 
 Cada conhecimento relevante deve possuir:
 
@@ -560,7 +569,8 @@ knowledge:
       artifact:
   confidence:
   status:
-13. Confidence
+
+# 13. Confidence
 
 Níveis permitidos:
 
@@ -568,6 +578,7 @@ HIGH
 MEDIUM
 LOW
 UNKNOWN
+
 HIGH
 
 Existe evidência direta e inequívoca.
@@ -584,7 +595,7 @@ UNKNOWN
 
 Não existem evidências suficientes.
 
-14. Knowledge Conflicts
+# 14. Knowledge Conflicts
 
 Conflitos devem ser armazenados explicitamente.
 
@@ -599,7 +610,7 @@ conflict:
 
 Nunca sobrescrever automaticamente conhecimento anterior.
 
-15. Internal RAG
+# 15. Internal RAG
 
 O Internal RAG é utilizado para:
 
@@ -617,7 +628,8 @@ A regra é:
 
 RAG = contexto
 Source = evidência
-16. RAG Feedback Loop
+
+# 16. RAG Feedback Loop
 
 Todo Scan deve retroalimentar o Internal RAG.
 
@@ -638,7 +650,8 @@ Knowledge Promotion
 Internal RAG
  ↓
 Future Scan
-17. RAG Learning
+
+# 17. RAG Learning
 
 O Harness deve aprender com:
 
@@ -653,7 +666,7 @@ Conhecimento reutilizado com sucesso.
 
 O Harness não deve aprender automaticamente de uma informação não validada.
 
-18. Agents
+# 18. Agents
 
 Os agentes são especializados.
 
@@ -680,7 +693,8 @@ Agentes futuros:
 Spec Agent
 Dev Agent
 QA Agent
-19. Agent Contract
+
+# 19. Agent Contract
 
 Todo agente deve possuir:
 
@@ -693,12 +707,15 @@ Evidence Requirements
 Knowledge Usage
 Model Requirements
 Completion Criteria
-20. Discovery Agent
+
+# 20. Discovery Agent
+
 Objective
 
 Descobrir e classificar os artefatos disponíveis.
 
 Responsibilities
+
 Identificar projetos.
 Identificar grupos.
 Identificar repositories.
@@ -710,6 +727,7 @@ Identificar Copybooks.
 Identificar SQL.
 Identificar configurações.
 Identificar formatos desconhecidos.
+
 Restrictions
 
 Não deve:
@@ -717,9 +735,13 @@ Não deve:
 Interpretar regras de negócio.
 Inferir arquitetura.
 Produzir documentação final.
+
 Model
+
 FAST
-21. Inventory Agent
+
+# 21. Inventory Agent
+
 Objective
 
 Construir inventário técnico detalhado.
@@ -739,12 +761,15 @@ Queues
 Transactions
 External Systems
 Dependencies
+
 Model
+
 FAST
 
 Escalar para BALANCED quando houver interpretação estrutural complexa.
 
-22. Structural Analysis Agent
+# 22. Structural Analysis Agent
+
 Objective
 
 Interpretar a estrutura interna dos artefatos.
@@ -769,8 +794,10 @@ PERFORM
 GO TO
 Conditions
 EVALUATE
+
 SQL
 CICS
+
 Copybooks
 
 Identificar:
@@ -781,12 +808,15 @@ REDEFINES
 Levels
 Fields
 Structures
+
 Model
+
 REASONING
 
 Escalar para DEEP_REASONING quando necessário.
 
-23. Semantic Analysis Agent
+# 23. Semantic Analysis Agent
+
 Objective
 
 Interpretar o comportamento funcional.
@@ -806,18 +836,24 @@ Evidence
 Toda conclusão importante deve apontar para evidência.
 
 Classification
+
 FACT
 INFERENCE
 HYPOTHESIS
 UNKNOWN
+
 Model
+
 REASONING
-24. Integration Analysis Agent
+
+# 24. Integration Analysis Agent
+
 Objective
 
 Descobrir integrações internas e externas.
 
 Integration Types
+
 CALL
 JCL
 DB2
@@ -832,7 +868,9 @@ FTP
 BATCH
 SCHEDULER
 DATASET
+
 Output
+
 integration:
   source:
   target:
@@ -843,14 +881,19 @@ integration:
   data:
   evidence:
   confidence:
+
 Model
+
 REASONING
-25. Correlation Agent
+
+# 25. Correlation Agent
+
 Objective
 
 Transformar descobertas individuais em grafo sistêmico.
 
 Relationships
+
 CALLS
 EXECUTES
 USES
@@ -864,25 +907,31 @@ BELONGS_TO
 IMPLEMENTS
 PRODUCES
 CONSUMES
+
 Conflict
 
 Conflitos não devem ser resolvidos silenciosamente.
 
 Model
+
 REASONING
 
 Escalar para DEEP_REASONING em correlação cross-project.
 
-26. Architecture Agent
+# 26. Architecture Agent
+
 Objective
 
 Construir a macro arquitetura.
 
 Levels
+
 PROJECT
 GROUP
 GLOBAL
+
 Identify
+
 Systems
 Domains
 Programs
@@ -892,15 +941,19 @@ Queues
 Flows
 Integrations
 Dependencies
+
 Output
+
 docs/architecture.md
 docs/system-landscape.md
 docs/integrations.md
+
 Mermaid
 
 Utilizar Mermaid sempre que aplicável.
 
 Model
+
 REASONING
 
 Escalar para:
@@ -909,12 +962,14 @@ DEEP_REASONING
 
 em arquitetura cross-project complexa.
 
-27. Business Analysis Agent
+# 27. Business Analysis Agent
+
 Objective
 
 Extrair regras de negócio e conceitos de domínio.
 
 Identify
+
 Business Rules
 Business Concepts
 Domains
@@ -926,30 +981,40 @@ Classifications
 Calculations
 Eligibility
 State Transitions
+
 Classification
+
 EXPLICIT_RULE
 DERIVED_RULE
 POSSIBLE_RULE
 UNKNOWN
+
 Rule
 
 Nunca assumir o significado de códigos ou abreviações sem evidência.
 
 Model
+
 REASONING
-28. Documentation Agent
+
+# 28. Documentation Agent
+
 Objective
 
 Gerar documentação padronizada.
 
 Input Priority
+
 Validated Knowledge
       ↓
 Correlated Knowledge
       ↓
 Source Evidence
+
 Project Structure
+
 docs/<group>/<repoOrProject>/
+
 Documents
 
 Quando aplicável:
@@ -961,10 +1026,19 @@ integrations.md
 data.md
 execution.md
 dependencies.md
+
 programs/
+  <program>.md
+
 copybooks/
+  <copybook>.md
+
 jobs/
+  <job>.md
+
 rules/
+  <rule>.md
+
 Program Documentation
 
 Deve conter:
@@ -982,17 +1056,21 @@ Copybooks
 Data Access
 Evidence
 Confidence
+
 Model
+
 BALANCED
 
 Escalar para REASONING quando necessário.
 
-29. Knowledge Agent
+# 29. Knowledge Agent
+
 Objective
 
 Consolidar conhecimento.
 
 Responsibilities
+
 Normalization
 Deduplication
 Classification
@@ -1000,7 +1078,9 @@ Relationship
 Indexing
 Entity Extraction
 Evidence Consolidation
+
 Knowledge Types
+
 ENTITY
 RELATIONSHIP
 BUSINESS_RULE
@@ -1011,17 +1091,21 @@ PATTERN
 GLOSSARY
 STRUCTURE
 SEMANTIC
+
 Model
+
 BALANCED
 
 Escalar para REASONING em conflitos.
 
-30. Validator Agent
+# 30. Validator Agent
+
 Objective
 
 Validar independentemente os resultados.
 
 Validate
+
 Evidence
 Relationships
 Rules
@@ -1031,12 +1115,16 @@ Documentation
 Confidence
 Consistency
 Completeness
+
 Results
+
 PASS
 PASS_WITH_WARNINGS
 FAIL
 REVIEW_REQUIRED
+
 Issues
+
 UNSUPPORTED_CLAIM
 MISSING_EVIDENCE
 CONTRADICTION
@@ -1044,6 +1132,7 @@ INVALID_RELATIONSHIP
 MISSING_DEPENDENCY
 LOW_CONFIDENCE
 INCOMPLETE_ANALYSIS
+
 Independence
 
 O Validator não deve simplesmente repetir a conclusão do agente anterior.
@@ -1055,14 +1144,19 @@ or
 different provider
 or
 different reasoning configuration
+
 Model
+
 REASONING
-31. Learning Feedback Agent
+
+# 31. Learning Feedback Agent
+
 Objective
 
 Retroalimentar o Internal RAG.
 
 Responsibilities
+
 New Knowledge
 Knowledge Promotion
 Deduplication
@@ -1071,17 +1165,21 @@ Pattern Detection
 Confidence Reinforcement
 Knowledge Deprecation
 Feedback
+
 Model
+
 REASONING
 
 Escalar para DEEP_REASONING em conflitos de conhecimento estabelecido.
 
-32. Report Agent
+# 32. Report Agent
+
 Objective
 
 Produzir visão consolidada do Scan.
 
 Metrics
+
 Projects
 Programs
 Copybooks
@@ -1096,12 +1194,18 @@ Confidence
 Knowledge Promotion
 Conflicts
 Unknowns
+
 Output
+
 docs/scan-report.md
 docs/learning-report.md
+
 Model
+
 BALANCED
-33. Future SDD Agents
+
+# 33. Future SDD Agents
+
 Spec Agent
 
 Transforma AS-IS em especificações TO-BE.
@@ -1118,6 +1222,7 @@ spec/
 Model:
 
 REASONING
+
 Dev Agent
 
 Implementa mudanças definidas pela Spec.
@@ -1131,6 +1236,7 @@ docs/
 Model:
 
 REASONING
+
 QA Agent
 
 Valida implementação contra:
@@ -1143,7 +1249,8 @@ Source
 Model:
 
 REASONING
-34. Model Tiers
+
+# 34. Model Tiers
 
 O Harness possui:
 
@@ -1152,7 +1259,8 @@ BALANCED
 REASONING
 DEEP_REASONING
 SPECIALIZED
-35. FAST
+
+# 35. FAST
 
 Utilizar para:
 
@@ -1166,7 +1274,7 @@ Normalization
 
 Não utilizar para raciocínio crítico.
 
-36. BALANCED
+# 36. BALANCED
 
 Utilizar para:
 
@@ -1176,7 +1284,8 @@ Reports
 Knowledge Organization
 Mermaid
 Glossary
-37. REASONING
+
+# 37. REASONING
 
 Utilizar para:
 
@@ -1187,7 +1296,8 @@ Business Rules
 Correlation
 Validation
 Architecture
-38. DEEP_REASONING
+
+# 38. DEEP_REASONING
 
 Reservado para:
 
@@ -1201,7 +1311,7 @@ Complex Modernization
 
 Não utilizar como default.
 
-39. SPECIALIZED
+# 39. SPECIALIZED
 
 Pode ser utilizado para:
 
@@ -1212,7 +1322,8 @@ Structured Extraction
 Code Completion
 Classification
 Search
-40. Model Routing
+
+# 40. Model Routing
 
 Os agentes nunca escolhem diretamente o modelo.
 
@@ -1239,32 +1350,40 @@ Confidence
 Validation
     ↓
 Feedback
-41. Complexity
+
+# 41. Complexity
+
 LOW
 MEDIUM
 HIGH
 VERY_HIGH
+
 LOW
 
 Utilizar:
 
 FAST
+
 MEDIUM
 
 Utilizar:
 
 BALANCED
+
 HIGH
 
 Utilizar:
 
 REASONING
+
 VERY_HIGH
 
 Utilizar:
 
 DEEP_REASONING
-42. Risk
+
+# 42. Risk
+
 LOW
 MEDIUM
 HIGH
@@ -1272,22 +1391,25 @@ CRITICAL
 
 Tarefas de alto risco devem receber validação adicional.
 
-43. Scan Routing Matrix
-Stage	Primary	Escalation
-Discovery	FAST	BALANCED
-Inventory	FAST	BALANCED
-Structural Analysis	REASONING	DEEP_REASONING
-Semantic Analysis	REASONING	DEEP_REASONING
-Integration Analysis	REASONING	DEEP_REASONING
-Correlation	REASONING	DEEP_REASONING
-Architecture	REASONING	DEEP_REASONING
-Business Analysis	REASONING	DEEP_REASONING
-Documentation	BALANCED	REASONING
-Knowledge	BALANCED	REASONING
-Validation	REASONING	DEEP_REASONING
-Learning Feedback	REASONING	DEEP_REASONING
-Report	BALANCED	REASONING
-44. Model Escalation
+# 43. Scan Routing Matrix
+
+| Stage | Primary | Escalation |
+|-------|---------|-----------|
+| Discovery | FAST | BALANCED |
+| Inventory | FAST | BALANCED |
+| Structural Analysis | REASONING | DEEP_REASONING |
+| Semantic Analysis | REASONING | DEEP_REASONING |
+| Integration Analysis | REASONING | DEEP_REASONING |
+| Correlation | REASONING | DEEP_REASONING |
+| Architecture | REASONING | DEEP_REASONING |
+| Business Analysis | REASONING | DEEP_REASONING |
+| Documentation | BALANCED | REASONING |
+| Knowledge | BALANCED | REASONING |
+| Validation | REASONING | DEEP_REASONING |
+| Learning Feedback | REASONING | DEEP_REASONING |
+| Report | BALANCED | REASONING |
+
+# 44. Model Escalation
 
 Escalar quando:
 
@@ -1309,7 +1431,8 @@ BALANCED
 REASONING
  ↓
 DEEP_REASONING
-45. Retry
+
+# 45. Retry
 
 Limites:
 
@@ -1321,7 +1444,8 @@ retry:
 Após exceder:
 
 REVIEW_REQUIRED
-46. Fallback
+
+# 46. Fallback
 
 Fallback deve preservar capability.
 
@@ -1343,7 +1467,7 @@ FAST
 
 em tarefas críticas.
 
-47. Routing Decision
+# 47. Routing Decision
 
 Toda seleção relevante deve registrar:
 
@@ -1359,7 +1483,8 @@ routing:
   fallback-model:
   reason:
   validation-required:
-48. Model Feedback
+
+# 48. Model Feedback
 
 Cada execução deve gerar:
 
@@ -1376,7 +1501,7 @@ model-feedback:
 
 Essas métricas podem ser utilizadas para evolução futura do routing.
 
-49. Scan Loop
+# 49. Scan Loop
 
 O Scan é executado como um pipeline controlado.
 
@@ -1409,7 +1534,9 @@ LEARNING_FEEDBACK
 REPORT
  ↓
 FINALIZE
-50. Stage: INIT
+
+# 50. Stage: INIT
+
 Objective
 
 Inicializar o Scan.
@@ -1431,30 +1558,46 @@ scan:
   started-at:
   scope:
   projects:
+
 Exit Criteria
+
 Environment Valid
-51. Stage: DISCOVERY
+
+# 51. Stage: DISCOVERY
+
 Agent
+
 Discovery Agent
+
 Objective
 
 Descobrir todos os artefatos.
 
 Input
+
 projetos/
+
 Output
+
 Artifact Inventory
+
 Exit Criteria
+
 All artifacts classified
 Unknown artifacts registered
-52. Stage: INVENTORY
+
+# 52. Stage: INVENTORY
+
 Agent
+
 Inventory Agent
+
 Objective
 
 Construir inventário técnico.
 
 Output
+
 Programs
 Jobs
 Copybooks
@@ -1462,32 +1605,44 @@ Files
 Tables
 Queues
 Dependencies
+
 Exit Criteria
+
 Inventory Complete
-53. Stage: STRUCTURAL_ANALYSIS
+
+# 53. Stage: STRUCTURAL_ANALYSIS
+
 Agent
+
 Structural Analysis Agent
+
 Objective
 
 Interpretar estrutura dos artefatos.
 
 Output
+
 Program Structure
 Data Structure
 Control Flow
 Dependencies
+
 Exit Criteria
 
 Artefatos relevantes possuem representação estrutural.
 
-54. Stage: SEMANTIC_ANALYSIS
+# 54. Stage: SEMANTIC_ANALYSIS
+
 Agent
+
 Semantic Analysis Agent
+
 Objective
 
 Interpretar comportamento funcional.
 
 Output
+
 Purpose
 Inputs
 Outputs
@@ -1495,65 +1650,86 @@ Processing
 Decisions
 Dependencies
 Evidence
+
 Exit Criteria
 
 Programas relevantes possuem análise semântica.
 
-55. Stage: INTEGRATION_ANALYSIS
+# 55. Stage: INTEGRATION_ANALYSIS
+
 Agent
+
 Integration Analysis Agent
+
 Objective
 
 Identificar integrações.
 
 Output
+
 Integration Graph
+
 Exit Criteria
 
 Integrações identificadas ou explicitamente marcadas como UNKNOWN.
 
-56. Stage: BUSINESS_ANALYSIS
+# 56. Stage: BUSINESS_ANALYSIS
+
 Agent
+
 Business Analysis Agent
+
 Objective
 
 Extrair regras de negócio e domínios.
 
 Output
+
 Business Rules
 Domains
 Business Concepts
+
 Exit Criteria
 
 Regras identificadas possuem evidência ou classificação explícita de incerteza.
 
-57. Stage: CORRELATION
+# 57. Stage: CORRELATION
+
 Agent
+
 Correlation Agent
+
 Objective
 
 Correlacionar artefatos.
 
 Output
+
 Dependency Graph
 Integration Graph
 Execution Graph
 Business Relationship Graph
+
 Exit Criteria
 
 Relacionamentos conhecidos estão registrados.
 
-58. Stage: ARCHITECTURE
+# 58. Stage: ARCHITECTURE
+
 Agent
+
 Architecture Agent
+
 Objective
 
 Construir macro arquitetura.
 
 Output
+
 docs/architecture.md
 docs/system-landscape.md
 docs/integrations.md
+
 Exit Criteria
 
 Existe visão:
@@ -1564,31 +1740,43 @@ Global
 
 quando houver evidência suficiente.
 
-59. Stage: KNOWLEDGE_CONSOLIDATION
+# 59. Stage: KNOWLEDGE_CONSOLIDATION
+
 Agent
+
 Knowledge Agent
+
 Objective
 
 Consolidar todas as descobertas.
 
 Actions
+
 Normalize
 Deduplicate
 Classify
 Relate
 Attach Evidence
 Assign Confidence
+
 Output
+
 knowledge/
-60. Stage: DOCUMENTATION
+
+# 60. Stage: DOCUMENTATION
+
 Agent
+
 Documentation Agent
+
 Objective
 
 Gerar documentação padronizada.
 
 Output
+
 docs/<group>/<repoOrProject>/
+
 Exit Criteria
 
 Documentação possui:
@@ -1597,14 +1785,19 @@ Standard Structure
 Evidence
 Confidence
 No Unsupported Claims
-61. Stage: VALIDATION
+
+# 61. Stage: VALIDATION
+
 Agent
+
 Validator Agent
+
 Objective
 
 Validar o resultado.
 
 Validate
+
 Source Alignment
 Evidence
 Consistency
@@ -1613,40 +1806,53 @@ Integrations
 Business Rules
 Documentation
 Knowledge
+
 Result
+
 PASS
 PASS_WITH_WARNINGS
 FAIL
 REVIEW_REQUIRED
-62. Stage: LEARNING_FEEDBACK
+
+# 62. Stage: LEARNING_FEEDBACK
+
 Agent
+
 Learning Feedback Agent
+
 Objective
 
 Aprender com o Scan e retroalimentar o Internal RAG.
 
 Actions
+
 Identify New Knowledge
 Deduplicate
 Detect Conflicts
 Promote Validated Knowledge
 Record Feedback
 Update Patterns
+
 Exit Criteria
 
 Todo conhecimento novo possui status definido.
 
-63. Stage: REPORT
+# 63. Stage: REPORT
+
 Agent
+
 Report Agent
+
 Objective
 
 Gerar visão final.
 
 Output
+
 docs/scan-report.md
 docs/learning-report.md
-64. Stage: FINALIZE
+
+# 64. Stage: FINALIZE
 
 O Scan somente pode ser considerado concluído quando:
 
@@ -1660,7 +1866,8 @@ Documentation Generated
 Validation Completed
 Learning Completed
 Report Generated
-65. Scan State
+
+# 65. Scan State
 
 Estados possíveis:
 
@@ -1675,7 +1882,8 @@ LEARNING
 COMPLETED
 FAILED
 REVIEW_REQUIRED
-66. Failure Handling
+
+# 66. Failure Handling
 
 Falhas recuperáveis:
 
@@ -1698,7 +1906,8 @@ REQUIRED_CAPABILITY_UNAVAILABLE
 podem resultar em:
 
 REVIEW_REQUIRED
-67. Unknown Handling
+
+# 67. Unknown Handling
 
 Nunca esconder desconhecimento.
 
@@ -1714,7 +1923,8 @@ Exemplo:
 
 Integration target: UNKNOWN
 Reason: external endpoint not present in available artifacts
-68. Human Review
+
+# 68. Human Review
 
 O Harness deve solicitar revisão humana quando:
 
@@ -1728,7 +1938,8 @@ Insufficient Evidence
 Estado:
 
 REVIEW_REQUIRED
-69. Documentation Standard
+
+# 69. Documentation Standard
 
 Todos os projetos devem seguir a mesma estrutura lógica.
 
@@ -1756,7 +1967,7 @@ Nem todo projeto precisa possuir todos os arquivos.
 
 O Harness deve criar somente documentos aplicáveis.
 
-70. Program Documentation Standard
+# 70. Program Documentation Standard
 
 Cada programa deve documentar:
 
@@ -1777,7 +1988,8 @@ Cada programa deve documentar:
 15. Evidence
 16. Confidence
 17. Unknowns
-71. Architecture Documentation Standard
+
+# 71. Architecture Documentation Standard
 
 A arquitetura deve conter:
 
@@ -1794,7 +2006,8 @@ Unknowns
 Sempre que aplicável:
 
 Mermaid
-72. Integration Documentation Standard
+
+# 72. Integration Documentation Standard
 
 Cada integração deve conter:
 
@@ -1814,7 +2027,8 @@ Confidence
 Quando desconhecido:
 
 UNKNOWN
-73. Business Rule Documentation Standard
+
+# 73. Business Rule Documentation Standard
 
 Cada regra deve conter:
 
@@ -1828,7 +2042,8 @@ rule:
   evidence:
   confidence:
   status:
-74. Variable Documentation
+
+# 74. Variable Documentation
 
 Variáveis relevantes devem conter:
 
@@ -1843,7 +2058,7 @@ variable:
 
 O significado não deve ser inventado.
 
-75. Architecture Placement
+# 75. Architecture Placement
 
 O Scan deve sempre tentar determinar onde cada artefato está inserido.
 
@@ -1868,7 +2083,8 @@ Integrations
 Quando alguma camada não puder ser determinada:
 
 UNKNOWN
-76. Macro Architecture Correlation
+
+# 76. Macro Architecture Correlation
 
 A arquitetura deve ser construída de baixo para cima:
 
@@ -1888,7 +2104,7 @@ Enterprise Architecture
 
 Nunca construir a arquitetura macro sem consolidar as evidências locais.
 
-77. Execution Graph
+# 77. Execution Graph
 
 Quando possível, representar:
 
@@ -1912,7 +2128,8 @@ READS
 WRITES
 UPDATES
 INTEGRATES_WITH
-78. Dependency Graph
+
+# 78. Dependency Graph
 
 Dependências devem possuir direção.
 
@@ -1920,7 +2137,7 @@ A → DEPENDS_ON → B
 
 Não utilizar relações genéricas quando uma relação específica for conhecida.
 
-79. Agent Isolation
+# 79. Agent Isolation
 
 Agentes devem produzir artefatos intermediários.
 
@@ -1938,7 +2155,7 @@ Cada etapa deve consumir o resultado da anterior.
 
 Evitar um único agente executando todo o Scan.
 
-80. Parallelization
+# 80. Parallelization
 
 Stages independentes podem ser executados em paralelo.
 
@@ -1954,7 +2171,8 @@ Depois:
 Parallel Analysis
         ↓
 Correlation
-81. Stage Completion
+
+# 81. Stage Completion
 
 Cada stage deve possuir:
 
@@ -1966,7 +2184,7 @@ Exit Criteria
 
 Um stage não deve ser considerado concluído apenas porque o modelo respondeu.
 
-82. Confidence Gate
+# 82. Confidence Gate
 
 Antes de promover resultados:
 
@@ -1981,7 +2199,8 @@ HIGH → Accept
 MEDIUM → Validate
 LOW → Investigate / Validate
 UNKNOWN → Do not infer
-83. Quality Gate
+
+# 83. Quality Gate
 
 O Scan deve falhar ou solicitar revisão quando:
 
@@ -1991,7 +2210,9 @@ Architecture Unsupported
 Business Rule Unsupported
 Validation Failure
 Documentation Inconsistent
-84. Idempotency
+Knowledge
+
+# 84. Idempotency
 
 O Scan deve ser idempotente.
 
@@ -2001,7 +2222,8 @@ Duplicar conhecimento.
 Criar documentação duplicada.
 Criar relacionamentos duplicados.
 Alterar silenciosamente conclusões anteriores.
-85. Incremental Scan
+
+# 85. Incremental Scan
 
 Quando possível, o Harness deve analisar somente:
 
@@ -2024,7 +2246,8 @@ Knowledge Update
 Documentation Update
     ↓
 Validation
-86. Knowledge Reuse
+
+# 86. Knowledge Reuse
 
 Antes de executar análise cara:
 
@@ -2038,7 +2261,7 @@ Reuse    Analyze
 
 Mesmo quando houver conhecimento prévio, validar se a fonte atual permanece compatível.
 
-87. RAG Staleness
+# 87. RAG Staleness
 
 Conhecimento pode se tornar obsoleto.
 
@@ -2057,7 +2280,8 @@ STALE
 DEPRECATED
 CONFLICT
 REVIEW_REQUIRED
-88. Security
+
+# 88. Security
 
 O Harness não deve expor:
 
@@ -2070,7 +2294,7 @@ Sensitive connection strings.
 
 Artefatos sensíveis devem ser mascarados na documentação e no Knowledge Layer.
 
-89. Source Preservation
+# 89. Source Preservation
 
 O Harness nunca deve alterar:
 
@@ -2085,7 +2309,7 @@ knowledge/
 
 ou em artefatos temporários controlados.
 
-90. Reproducibility
+# 90. Reproducibility
 
 Todo Scan deve registrar:
 
@@ -2101,7 +2325,7 @@ scan:
 
 O objetivo é permitir reprodução da análise.
 
-91. Auditability
+# 91. Auditability
 
 Toda conclusão crítica deve permitir rastrear:
 
@@ -2114,7 +2338,8 @@ Agent Result
 Evidence
     ↓
 Source Artifact
-92. Final Scan Contract
+
+# 92. Final Scan Contract
 
 O Harness Scan somente pode produzir:
 
@@ -2133,7 +2358,8 @@ Validation
 Conhecimento sem validação deve permanecer:
 
 CANDIDATE
-93. Complete Scan Loop
+
+# 93. Complete Scan Loop
 
 O loop oficial é:
 
@@ -2184,7 +2410,8 @@ O loop oficial é:
                             REPORT
                                 ↓
                            FINALIZE
-94. Feedback Loop
+
+# 94. Feedback Loop
 
 O Scan não termina simplesmente após gerar documentação.
 
@@ -2209,7 +2436,7 @@ NEXT SCAN
 Portanto, cada execução melhora o contexto disponível para as próximas
 execuções.
 
-95. Fundamental Architecture Rule
+# 95. Fundamental Architecture Rule
 
 O Harness deve manter separação entre:
 
@@ -2246,7 +2473,8 @@ Documentation
 
 Loop
     → orquestração
-96. Single Source of Truth
+
+# 96. Single Source of Truth
 
 Este arquivo:
 
@@ -2279,7 +2507,7 @@ harness_scan.md
 
 possui precedência.
 
-97. End State
+# 97. End State
 
 Ao final de um Scan completo, o Harness deve produzir:
 
@@ -2343,41 +2571,3 @@ O resultado é:
 O Harness deve transformar código Mainframe legado em conhecimento
 estruturado, rastreável, validado e reutilizável, preservando a relação
 entre cada conclusão e sua evidência original.
-
-
-### Estrutura consolidada
-
-Com essa decisão de manter **todas as regras e definições no `harness_scan.md`**, eu trataria os demais arquivos como opcionais e não normativos:
-
-```text
-.
-├── harness_scan.md              # SINGLE SOURCE OF TRUTH
-│
-├── projetos/
-│   └── <group>/
-│       └── <repoOrProject>/
-│
-├── docs/
-│   ├── architecture.md
-│   ├── system-landscape.md
-│   ├── integrations.md
-│   ├── scan-report.md
-│   └── <group>/
-│       └── <repoOrProject>/
-│
-├── knowledge/
-│   ├── local/
-│   ├── group/
-│   ├── global/
-│   ├── patterns/
-│   ├── business-rules/
-│   ├── domains/
-│   ├── integrations/
-│   ├── architecture/
-│   ├── glossary/
-│   └── candidates/
-│
-├── spec/
-│
-└── ai-model/
-    └── ...   
